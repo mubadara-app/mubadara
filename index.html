@@ -222,6 +222,7 @@ header.bar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;di
 .hero .sub{color:#cfe3df;font-size:1rem;margin:.3rem auto 1.3rem;max-width:26em;text-wrap:balance}
 .hero .cta{display:flex;flex-direction:column;align-items:center;gap:.7rem}
 .hero .how{color:var(--gold-light);font-family:"Cairo",sans-serif;font-size:.95rem;text-underline-offset:5px}
+.hero .vis{margin-top:.5rem;color:#b9d2cd;font-size:.85rem}.hero .vis b{color:#fff;font-family:"Cairo",sans-serif}
 .hero .meta{margin-top:.9rem;color:#b9d2cd;font-size:.9rem}
 
 /* ----- الأرقام ----- */
@@ -308,7 +309,7 @@ footer .by{font-family:"Cairo",sans-serif;font-weight:900}
 
 <header class="bar">
   <a class="brand" href="#top"><img src="logo8.webp" alt="" width="29" height="38">مبادرة</a>
-  <a class="btn btn-sm" href="https://github.com/mubadara-app/mubadara/releases/download/v74/Mubadara-v74.apk">حمّل</a>
+  <a class="btn btn-sm" href="https://github.com/mubadara-app/mubadara/releases/latest/download/Mubadara.apk">حمّل</a>
 </header>
 
 <main id="top">
@@ -319,12 +320,13 @@ footer .by{font-family:"Cairo",sans-serif;font-weight:900}
   <p class="tag ui">كل مبادرات اليوم الوطني السوري في الرقة في تطبيق واحد</p>
   <p class="sub">ابحث، تابع الفئات التي تهمّك، وشارك المبادرة بضغطة.</p>
   <div class="cta">
-    <a class="btn" href="https://github.com/mubadara-app/mubadara/releases/download/v74/Mubadara-v74.apk">
+    <a class="btn" href="https://github.com/mubadara-app/mubadara/releases/latest/download/Mubadara.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
       حمّل التطبيق مجانًا
     </a>
     <a class="how" href="#install">كيف أثبّته؟</a>
   </div>
+  <p class="vis ui" id="vc" hidden>عدد زيارات الصفحة: <b id="vn"></b></p>
   <p class="meta">أندرويد · مجاني · نحو 5 ميغابايت</p>
 </div>
 
@@ -374,11 +376,11 @@ footer .by{font-family:"Cairo",sans-serif;font-weight:900}
       <li><span>إن ظهر تنبيه <bdi>Play Protect</bdi> فهذا لأن التطبيق يُثبَّت مباشرة لا عبر المتجر؛ اختر «تثبيت على أي حال».</span></li>
     </ol>
     <p class="tip" id="tip" hidden>إن لم يبدأ التنزيل فافتح هذه الصفحة في متصفح Chrome بدل المتصفح المدمج داخل تطبيقات المحادثة.</p>
-    <a class="btn" href="https://github.com/mubadara-app/mubadara/releases/download/v74/Mubadara-v74.apk">
+    <a class="btn" href="https://github.com/mubadara-app/mubadara/releases/latest/download/Mubadara.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
       حمّل التطبيق
     </a>
-    <p class="alt">لا يعمل الرابط؟ <a href="https://github.com/mubadara-app/mubadara/releases/download/v74/Mubadara-v74.apk">رابط بديل</a></p>
+    <p class="alt">لا يعمل الرابط؟ <a href="https://github.com/mubadara-app/mubadara/releases/latest/download/Mubadara.apk">رابط بديل</a></p>
     <details>
       <summary>التحقق من سلامة الملف</summary>
       <code>SHA-256: 0c99340966d86892ae75d593fef354972eff35e0c684ec9aad03c825ce0501b1</code>
@@ -426,6 +428,12 @@ footer .by{font-family:"Cairo",sans-serif;font-weight:900}
   var inApp = /FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|Snapchat|; wv\)|WebView/i.test(ua);
   if (inApp) document.getElementById("tip").hidden = false;
 })();
+</script>
+<script>
+(function(){var K="mb_pv",A="https://hurriya-api.injaz706.workers.dev/v1/",now=Date.now(),last=0;try{last=+localStorage.getItem(K)||0}catch(e){}
+function show(n){if(typeof n!=="number")return;document.getElementById("vn").textContent=n.toLocaleString("en-US");document.getElementById("vc").hidden=false}
+var fresh=now-last>6*3600e3;
+fetch(A+(fresh?"visit":"visits"),fresh?{method:"POST",headers:{"content-type":"text/plain"},body:"1"}:{}).then(function(r){return r.json()}).then(function(j){if(fresh){try{localStorage.setItem(K,String(now))}catch(e){}}show(j.visits)}).catch(function(){})})();
 </script>
 </body>
 </html>
