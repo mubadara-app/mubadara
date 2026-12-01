@@ -73,6 +73,9 @@ a{color:inherit}
   background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#2b1f00;border-radius:16px;padding:.8rem 1.6rem;font-size:1.1rem;
   box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .btn svg{width:1.3em;height:1.3em}
+.btn:active,.btn.dling{background:linear-gradient(180deg,#3b8fe0,#1769c2);color:#fff}
+.btn.dling{pointer-events:none;animation:dlp 1.2s ease-in-out infinite}
+@keyframes dlp{50%{opacity:.78}}
 .btn-sm{padding:.35rem 1rem;font-size:.95rem;border-radius:12px;box-shadow:none}
 
 /* ----- الشريط العلوي ----- */
@@ -308,6 +311,12 @@ footer .by{font-family:"Cairo",sans-serif;font-weight:900}
 function show(n){if(typeof n!=="number")return;document.getElementById("vn").textContent=n.toLocaleString("en-US");document.getElementById("vc").hidden=false}
 var fresh=now-last>6*3600e3;
 fetch(A+(fresh?"visit":"visits"),fresh?{method:"POST",headers:{"content-type":"text/plain"},body:"1"}:{}).then(function(r){return r.json()}).then(function(j){if(fresh){try{localStorage.setItem(K,String(now))}catch(e){}}show(j.visits)}).catch(function(){})})();
+</script>
+<script>
+(function(){var bs=document.querySelectorAll('a.btn[href$=".apk"]');
+function lab(b){for(var n=b.lastChild;n;n=n.previousSibling){if(n.nodeType===3&&n.nodeValue.trim())return n}return null}
+bs.forEach(function(b){b.addEventListener("click",function(){var n=lab(b);if(!n||b.classList.contains("dling"))return;var o=n.nodeValue;b.classList.add("dling");n.nodeValue=" جاري التحميل... ";setTimeout(function(){b.classList.remove("dling");n.nodeValue=o},25000)})});
+var al=document.querySelector(".alt a");if(al)al.addEventListener("click",function(){al.textContent="جاري التحميل..."})})();
 </script>
 </body>
 </html>
